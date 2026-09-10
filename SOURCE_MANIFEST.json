@@ -868,8 +868,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 2747,
-      "sha256": "39040039d699fd27daa192b63e825dff145f56bb8e09943d396275ba836c0f70"
+      "bytes": 3150,
+      "sha256": "fb153f68af8713a295f94f0fce77108fbf7734e8f94c7463bbc4dbc04bddca37"
     },
     {
       "path": "docs/opensource/THIRD_PARTY_NOTICES.md",
@@ -883,8 +883,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 1459,
-      "sha256": "2e05337b41ce98f1b9a7e05f203733911ba199ce10c077bbf89e1abdb2487fb1"
+      "bytes": 1626,
+      "sha256": "bdb08a852dca9a4f15bff91e58b03b08dbeb57b9862d216c633748784c15461c"
     },
     {
       "path": "scripts/benchmark_desktop_events.py",

@@ -26,6 +26,12 @@ already been written successfully. A local cp1252 reproduction confirmed the
 cause; the same unmodified scoring test passed with UTF-8 mode. Application and
 scoring code were unchanged by this CI environment correction.
 
+The subsequent Windows CI test step passed all **516 tests** and Ruff passed.
+The optional, untyped ANARCII dependency is covered by a module-specific mypy
+missing-import override so the base development environment can be checked without
+installing the production model stack. Strict checking remains enabled for the
+application modules; actual numbering still requires the separately installed tool.
+
 ## Windows release
 
 The corresponding installer is published in the separate

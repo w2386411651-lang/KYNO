@@ -63,3 +63,8 @@ python_version = "3.11"
 strict = true
 warn_unused_ignores = false
 exclude = ["tests"]
+
+# ANARCII is an optional production extra with no published type information.
+[[tool.mypy.overrides]]
+module = ["anarcii", "anarcii.*"]
+ignore_missing_imports = true
