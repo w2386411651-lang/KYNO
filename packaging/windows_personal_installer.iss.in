@@ -1,0 +1,56 @@
+#define KynoVersion "@@KYNO_VERSION@@"
+#define KynoExecutable "@@KYNO_EXECUTABLE@@"
+#define KynoUpdateBridge "@@KYNO_UPDATE_BRIDGE@@"
+#define KynoInstallationMarker "@@KYNO_INSTALLATION_MARKER@@"
+#define KynoOutputDirectory "@@KYNO_OUTPUT_DIRECTORY@@"
+
+[Setup]
+AppId={{F5DF6A23-2608-4797-B2C2-5EE390B37445}
+AppName=KYNO
+AppVersion={#KynoVersion}
+AppVerName=KYNO {#KynoVersion}
+DefaultDirName={localappdata}\Programs\KYNO
+DefaultGroupName=KYNO
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+OutputDir={#KynoOutputDirectory}
+OutputBaseFilename=KYNO-Setup-{#KynoVersion}-x64
+Compression=lzma2/ultra64
+SolidCompression=yes
+WizardStyle=modern
+DisableProgramGroupPage=yes
+Uninstallable=yes
+CreateUninstallRegKey=yes
+UninstallDisplayName=KYNO
+UsePreviousAppDir=yes
+UsePreviousGroup=yes
+UsePreviousTasks=yes
+CloseApplications=force
+CloseApplicationsFilter=KYNO.exe
+RestartApplications=no
+SetupLogging=yes
+SetupMutex=KYINNO.KYNO.PersonalInstaller
+
+[Tasks]
+Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
+
+[Files]
+Source: "{#KynoExecutable}"; DestDir: "{app}"; DestName: "KYNO.exe"; Flags: ignoreversion
+Source: "{#KynoUpdateBridge}"; DestDir: "{app}"; DestName: "KYNO-update-bridge.exe"; Flags: ignoreversion
+Source: "{#KynoInstallationMarker}"; DestDir: "{app}"; DestName: "kyno_installation.json"; Flags: ignoreversion
+@@KYNO_NOTICE_FILES@@
+
+[Icons]
+Name: "{group}\KYNO"; Filename: "{app}\KYNO.exe"; WorkingDir: "{app}"
+Name: "{userdesktop}\KYNO"; Filename: "{app}\KYNO.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\KYNO.exe"; Description: "Launch KYNO"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\KYNO.exe"; Flags: nowait runasoriginaluser; Check: ShouldRelaunchKyno
+
+[Code]
+function ShouldRelaunchKyno(): Boolean;
+begin
+  Result := ExpandConstant('{param:KYNO_RELAUNCH|0}') = '1';
+end;

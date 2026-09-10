@@ -1,0 +1,7 @@
+{
+  "included": false,
+  "resource": "assets/ipc2/ipc2_protein_svr19.npz",
+  "bytes": 136855,
+  "sha256": "02240e4916773b2da2301eedbafb73620ccd5b479c211f1e92694a6358e05fb1",
+  "provenance": "IPC2 standalone 2.0.1; see assets/ipc2/NOTICE.txt"
+}

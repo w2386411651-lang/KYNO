@@ -1,0 +1,20 @@
+IPC 2.0 - Isoelectric Point Calculator
+
+Author: Lukasz Pawel Kozlowski
+Version: 2.0 / standalone release ipc-2.0.1
+Source: https://ipc2.mimuw.edu.pl/
+License: PUBLIC DOMAIN
+
+The bundled ipc2_protein_svr19.npz contains the numerical parameters of the
+official IPC2_protein_75_SVR_19.pickle model, converted without retraining from
+the official standalone release. The conversion removes the runtime dependency
+on an old scikit-learn pickle while preserving its StandardScaler and RBF-SVR
+prediction exactly.
+
+Please cite:
+Kozlowski LP. IPC 2.0: prediction of isoelectric point and pKa dissociation
+constants. Nucleic Acids Research. 2021;49(W1):W285-W292.
+doi:10.1093/nar/gkab295
+
+Kozlowski LP. IPC - Isoelectric Point Calculator.
+Biology Direct. 2016;11:55. doi:10.1186/s13062-016-0159-9

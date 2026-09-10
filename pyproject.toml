@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "il18-screen"
+version = "0.5.16"
+description = "Privacy-preserving protein prediction, file processing, and interface review desktop"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = [
+  "certifi>=2026.7.22",
+  "PyYAML>=6.0",
+  "gemmi>=0.6.5",
+  "numpy>=1.26",
+  "biopython>=1.85",
+  "pandas>=2.2",
+  "openpyxl>=3.1",
+  "XlsxWriter>=3.2",
+  "Pillow>=10",
+  "tkinterdnd2==0.6.2",
+  "sv-ttk==2.6.1",
+  "paramiko>=3.5,<5",
+]
+
+[project.optional-dependencies]
+report = ["Jinja2>=3.1"]
+production = [
+  "ANARCI==2026.2.13.2",
+  "anarcii==2.0.8",
+  "sympy==1.14.0",
+  "ImmuneBuilder==1.2",
+  "openmm==8.5.2",
+]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "types-PyYAML>=6"]
+af3-analysis = ["freesasa>=2.2"]
+packaging = ["pyinstaller>=6.21,<7"]
+
+[project.scripts]
+il18-screen = "il18_screen.cli:main"
+il18-screen-gui = "il18_screen.gui:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/il18_screen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# Windows Tcl can fail while pytest swaps native file descriptors between tests.
+addopts = "-q --capture=sys"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".test-tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = false
+exclude = ["tests"]
