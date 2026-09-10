@@ -49,12 +49,15 @@ before using that calculation or attempting to reproduce the distributed Windows
 ## Test
 
 ```powershell
+$env:PYTHONUTF8 = "1"
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe -m ruff check src tests scripts/run_desktop.py
 .\.venv\Scripts\python.exe -m mypy src
 ```
 
 The checked-in tests use local synthetic fixtures and mocked remote services.
+UTF-8 mode lets parent and child Python processes exchange multilingual JSON
+consistently on both English and Chinese Windows installations.
 Python-level output capture is intentional: native file-descriptor capture can
 interfere with Tcl initialization on Windows. No private research fixtures or
 production-server acceptance scripts are part of this repository.

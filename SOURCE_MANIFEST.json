@@ -13,8 +13,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 904,
-      "sha256": "c13359558836dcc328da1bda79700486afcd8410143704ad7fc61b714364bdb7"
+      "bytes": 935,
+      "sha256": "36ac04eb224a5a7017edec73a6d0d5efe34450be4649b7a7f6552b55b5f841dc"
     },
     {
       "path": ".gitignore",
@@ -28,8 +28,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3714,
-      "sha256": "5004b2c39e3bc2f03816c30f1a66d95e5c11ee936de0b713a6c847777da6cbd0"
+      "bytes": 3877,
+      "sha256": "ac782a5704c0c953e1a5829e6f11131ee0b4cb2f4457db07c26a4b92d272198f"
     },
     {
       "path": "THIRD_PARTY_TOOLS.md",
@@ -868,8 +868,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 2283,
-      "sha256": "44f7f72698fc2dfdbb3478d3ab22792ecc5d46faac663c5060800a936ec9a020"
+      "bytes": 2747,
+      "sha256": "39040039d699fd27daa192b63e825dff145f56bb8e09943d396275ba836c0f70"
     },
     {
       "path": "docs/opensource/THIRD_PARTY_NOTICES.md",

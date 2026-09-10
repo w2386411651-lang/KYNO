@@ -19,6 +19,13 @@ dependencies and runs the public suite on Windows. Check the current commit's
 Actions result for that independent run; the local results above do not assert a
 future CI outcome or exact dependency reproducibility.
 
+Windows test runs use `PYTHONUTF8=1` so subprocess JSON containing Chinese labels
+can be printed and decoded consistently on English and Chinese Windows. The first
+GitHub run exposed a cp1252 stdout encoding failure after the summary JSON had
+already been written successfully. A local cp1252 reproduction confirmed the
+cause; the same unmodified scoring test passed with UTF-8 mode. Application and
+scoring code were unchanged by this CI environment correction.
+
 ## Windows release
 
 The corresponding installer is published in the separate
