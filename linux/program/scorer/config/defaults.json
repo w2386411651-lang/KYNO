@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "pae_cutoffs_A": [10.0, 15.0],
+  "contact_cutoff_A": 8.0,
+  "lis_cutoff_A": 12.0,
+  "max_tokens": 8192,
+  "max_file_bytes": 1073741824,
+  "max_models": 100000,
+  "threads": 1,
+  "nice_increment": 10
+}

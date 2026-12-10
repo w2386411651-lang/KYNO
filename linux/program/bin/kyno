@@ -1,0 +1,75 @@
+#!/usr/bin/python3 -I
+"""Linux entry point for the KYNO desktop, command line and automatic scheduler."""
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def main(args):
+    release = Path(__file__).resolve().parents[1]
+    root = release.parents[1]
+    settings_file = root / "config/server.json"
+    if args in ([], ["-h"], ["--help"]):
+        submit = " | submit ..." if (release / "gateway/bin/kyno-submit").is_file() else ""
+        print("kyno doctor | score TASK METRIC..." + submit + " | watch ... | rpc OPERATION")
+        return
+    cfg = json.loads(settings_file.read_bytes())
+    if cfg.get("schema") != 1:
+        raise ValueError("unsupported KYNO server configuration")
+    paths = {key: str(root / value) for key, value in cfg["paths"].items()}
+    for key in ("score_state", "watch_state"):
+        paths[key] = str(Path(paths[key]).resolve())
+    python = paths["score_python"]
+    scorer = release / "scorer/app"
+    scheduler = release / "scheduler"
+    env = dict(os.environ, KYNO_SERVER_CONFIG=str(settings_file),
+               KYNO_SCORE_PYTHON=python, KYNO_SCORER_APP=str(scorer),
+               KYNO_SCHEDULER=str(scheduler), KYNO_METRICS_RUNTIME=paths["score_state"],
+               KYNO_WATCH_STATE=paths["watch_state"], KYNO_SCORE_TOOLS=paths["external_tools"],
+               KYNO_ABAG_PYTHON=paths["abag_python"], PYTHONPATH=str(scorer),
+               PYTHONNOUSERSITE="1", PYTHONSAFEPATH="1", PYTHONDONTWRITEBYTECODE="1")
+    command, *rest = args
+    if command == "submit":
+        gateway = str(release / "gateway/bin/kyno-submit")
+        if not Path(gateway).is_file():
+            raise ValueError("This installation provides scoring. Prediction submission needs a configured gateway.")
+        os.execve(gateway, [gateway, *rest], env)
+    if command == "rpc":
+        if len(rest) != 1 or rest[0] not in {
+            "desktop", "page", "bulk", "changes", "table", "control", "status",
+            "start-task", "start-collection", "start-native", "checkpoint",
+            "openfold-direct", "openfold-probe",
+        }:
+            raise ValueError("unknown KYNO RPC")
+        op = rest[0]
+        if op == "desktop":
+            argv = [str(scorer / "run.py"), "desktop-rpc"]
+        elif op.startswith("start-"):
+            argv = [str(scheduler / ("submit_" + op.removeprefix("start-") + ".py"))]
+        elif op.startswith("openfold-"):
+            if not (release / "rpc" / (op + ".py")).is_file():
+                raise ValueError("OpenFold prediction needs a configured prediction installation.")
+            os.execve("/usr/bin/python3", ["/usr/bin/python3", "-IB",
+                      str(release / "rpc" / (op + ".py"))], env)
+        else:
+            argv = [str(release / "rpc" / (op + ".py"))]
+    elif command == "watch":
+        # Python safe-path mode omits the script's parent. The scheduler has
+        # its own catalog next to watch.py. Pin both imports to this release.
+        env["PYTHONPATH"] = os.pathsep.join((str(scorer), str(scheduler)))
+        argv = [str(scheduler / "watch.py"), *rest]
+    elif command == "score":
+        argv = [str(release / "bin/kyno-score.py"), *rest]
+    elif command == "doctor" and not rest:
+        argv = [str(scorer / "run.py"), "doctor"]
+    else:
+        raise ValueError("unknown KYNO command")
+    os.execve(python, [python, "-B", "-u", *argv], env)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (OSError, ValueError, KeyError) as exc:
+        sys.exit(f"kyno: {exc}")

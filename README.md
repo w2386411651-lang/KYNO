@@ -11,6 +11,8 @@ Use the [Windows installer release channel](https://github.com/w2386411651-lang/
 Each release contains the installer, `SHA256SUMS.txt`, and `release_receipt.json`.
 The update channel remains separate from this source repository.
 
+For scoring on a Linux server, download the [KYNO Linux scoring installer](https://github.com/w2386411651-lang/KYNO/releases/tag/linux-score-v0.4.1-1). The base CPU installation downloads 21.16 MB of dependencies. The [Linux installation and command-line guide](linux/README.md) covers optional scorers, connecting the Windows client, and building from source.
+
 ## Features
 
 - Prepare and review AlphaFold 3, ESMFold2, and Boltz-2 tasks through separately configured services.

@@ -1,0 +1,107 @@
+{
+  "abag/esm/config.json": {
+    "bytes": 775,
+    "sha256": "facb9355e8252149f6f99dff5fd1e32e890c3c655362b261d0c81cd6b5839c85",
+    "url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/config.json"
+  },
+  "abag/esm/model.safetensors": {
+    "bytes": 31384292,
+    "sha256": "24c5fa474c48f3b754b86efe752d5f189d2bcd88190fa2270fc92b2ef3034189",
+    "url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/model.safetensors"
+  },
+  "abag/esm/special_tokens_map.json": {
+    "bytes": 125,
+    "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+    "url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/special_tokens_map.json"
+  },
+  "abag/esm/tokenizer_config.json": {
+    "bytes": 95,
+    "sha256": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+    "url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/tokenizer_config.json"
+  },
+  "abag/esm/vocab.txt": {
+    "bytes": 93,
+    "sha256": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+    "url": "https://huggingface.co/facebook/esm2_t6_8M_UR50D/resolve/c731040fcd8d73dceaa04b0a8e6329b345b0f5df/vocab.txt"
+  },
+  "abag/repo/LICENSE": {
+    "bytes": 1072,
+    "sha256": "2d4c4a21cac51a1334acbc785cd25d3ee95b6cbe6b0d9603be3bf5229584a398",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/LICENSE"
+  },
+  "abag/repo/LICENSE.weights-and-examples": {
+    "bytes": 629,
+    "sha256": "0a346753aba1a4c6bc729a15aabd20d70c9fb97871bd870458a65807b7607757",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/LICENSE.weights-and-examples"
+  },
+  "abag/repo/checkpoints/ABAG_Rank_checkpoint.pt": {
+    "bytes": 66157775,
+    "sha256": "9079326141f86e5a037a20966b3a079dce1032a2732bb9a77bb265e5e7902a10",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/checkpoints/ABAG_Rank_checkpoint.pt"
+  },
+  "abag/repo/checkpoints/LICENSE": {
+    "bytes": 455,
+    "sha256": "02488e248215886860c2483bfa4920c0fa10e77dd1ad561b56f2144f548be997",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/checkpoints/LICENSE"
+  },
+  "abag/repo/configs/config_ABAG_rank.yaml": {
+    "bytes": 1789,
+    "sha256": "05320e50e16b35118dd185b2ec2971d18a640a065a55d6142ef5735bdd2bde92",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/configs/config_ABAG_rank.yaml"
+  },
+  "abag/repo/preprocess_inference.py": {
+    "bytes": 24097,
+    "sha256": "3bb3a016a4bf2312b6d750904925fbf468e0e574c4d01d93682fcb0239018f31",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/preprocess_inference.py"
+  },
+  "abag/repo/run_inference.py": {
+    "bytes": 26043,
+    "sha256": "8773f044d49fafea3e0e4ae910cd5eda8b768d023a0a8437d6cd67c24194c8dc",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/run_inference.py"
+  },
+  "abag/repo/src/__init__.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/src/__init__.py"
+  },
+  "abag/repo/src/data/__init__.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/src/data/__init__.py"
+  },
+  "abag/repo/src/data/triangular_positional_encoding.py": {
+    "bytes": 2016,
+    "sha256": "cc48109fd2f3a8bbd6bf31857ee8f7798770ca079877a778facedb6df36a132a",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/src/data/triangular_positional_encoding.py"
+  },
+  "abag/repo/src/models/__init__.py": {
+    "bytes": 59,
+    "sha256": "e2fe70489d8888dc3bd54012fab814777d4b51710388232704572d1b2e2ef2aa",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/src/models/__init__.py"
+  },
+  "abag/repo/src/models/deep_set.py": {
+    "bytes": 11732,
+    "sha256": "6e03bd201aed89406533d027dd2a17e5f76ba52d5268fd54538ff35f76fafe1e",
+    "url": "https://raw.githubusercontent.com/tadteo/ABAG-Rank/259788ae97bd4407cdd7dccc32d330bfb97e60a8/src/models/deep_set.py"
+  },
+  "deep/esm2_t33_650M_UR50D-contact-regression.pt": {
+    "bytes": 3687,
+    "sha256": "8ffe6edbd4173dc8d45c2cd5cb27d43aad77ec26b4c768200c58ae1f96693575",
+    "url": "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t33_650M_UR50D-contact-regression.pt"
+  },
+  "deep/esm2_t33_650M_UR50D.pt": {
+    "bytes": 2604537549,
+    "sha256": "ea9d0522b335a8778dea6535a65301f10208dece28cd5865482b0b1fc446168c",
+    "url": "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t33_650M_UR50D.pt"
+  },
+  "deep/test.pdb": {
+    "bytes": 312984,
+    "sha256": "c7b7cce842188ba57920c41abda29d558a28f4387213e9f1874bc1e70060bd32",
+    "url": "https://raw.githubusercontent.com/haddocking/deeprank-ab/5631b96fa4a61ed97f9a58fa5b7ae0c3e0f6bb4b/example/test.pdb"
+  },
+  "voro/source.tar.gz": {
+    "bytes": 22781126,
+    "sha256": "edf5f0c7f569735a49e5caadc2498a770e165619bfede2b4aa43ff952d22f5c4",
+    "url": "https://codeload.github.com/kliment-olechnovic/voroif-gnn-v2-app/tar.gz/c9f0be185b7cf86025c18fe8629dac32c902ee72"
+  }
+}

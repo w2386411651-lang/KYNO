@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "paths": {
+    "score_python": "envs/online-core/bin/python",
+    "abag_python": "tools/online/abag-env/bin/python",
+    "external_tools": "tools/online",
+    "score_state": "state/interface-metrics",
+    "watch_state": "state/auto-pdockq2"
+  },
+  "scheduler": {
+    "locations": [],
+    "workers": 48,
+    "interval_seconds": 60
+  },
+  "distribution": "scoring"
+}

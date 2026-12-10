@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/DunbrackLab/IPSAE",
+  "commit": "6174cf9e71cb1bd660cc805856a18c4871a6dec3",
+  "git_blob_sha1": "77a62fc0b0c3c1d4bc8c27f5a8bf19919afe2d7b",
+  "sha256": "10cf9b08c68c91e06cb28526cf2026f47a3980c9048fd3226d13e3304eaf1c27",
+  "license": "MIT; copyright notice retained in ipsae.py"
+}

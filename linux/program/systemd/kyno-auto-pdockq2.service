@@ -1,0 +1,14 @@
+[Unit]
+Description=KYNO automatic pDockQ2 after prediction completion
+
+[Service]
+Type=simple
+ExecStart=/opt/ai/kyno/current/bin/kyno watch
+Restart=on-failure
+RestartSec=30
+Nice=10
+UMask=0027
+Environment=PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+
+[Install]
+WantedBy=default.target
