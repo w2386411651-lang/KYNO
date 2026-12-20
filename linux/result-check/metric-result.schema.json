@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KYNO 单项指标结果 v1",
+  "description": "一条记录只表达一个对象在一个范围内的已有结果。示例为虚构的格式测试数据。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "metric", "record_id", "scope_id", "source", "status", "value"],
+  "properties": {
+    "schema": {"const": 1},
+    "metric": {"enum": ["pdockq2"], "description": "pDockQ2，界面结构质量估计，无量纲。"},
+    "record_id": {"$ref": "#/$defs/id"},
+    "scope_id": {"$ref": "#/$defs/id"},
+    "source": {
+      "type": "string", "not": {"pattern": "\\s"},
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}@[a-zA-Z0-9][a-zA-Z0-9._+-]{0,63}$"
+    },
+    "status": {"enum": ["ok", "not_available", "failed"]},
+    "value": {"type": ["number", "null"]},
+    "reason": {"type": "string"}
+  },
+  "oneOf": [
+    {
+      "properties": {"status": {"const": "ok"}, "value": {"type": "number"}},
+      "not": {"required": ["reason"]}
+    },
+    {
+      "properties": {
+        "status": {"const": "not_available"}, "value": {"type": "null"},
+        "reason": {"enum": ["not_reported", "not_applicable", "incomplete"]}
+      },
+      "required": ["reason"]
+    },
+    {
+      "properties": {
+        "status": {"const": "failed"}, "value": {"type": "null"},
+        "reason": {"enum": ["calculation_error", "invalid_output"]}
+      },
+      "required": ["reason"]
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "not": {"pattern": "\\s"}, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$"}
+  },
+  "examples": [
+    {"schema": 1, "metric": "pdockq2", "record_id": "example-1", "scope_id": "part-1", "source": "example@1.0", "status": "ok", "value": 0},
+    {"schema": 1, "metric": "pdockq2", "record_id": "example-2", "scope_id": "part-1", "source": "example@1.0", "status": "not_available", "value": null, "reason": "not_reported"},
+    {"schema": 1, "metric": "pdockq2", "record_id": "example-3", "scope_id": "part-1", "source": "example@1.0", "status": "failed", "value": null, "reason": "calculation_error"}
+  ]
+}
